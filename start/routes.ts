@@ -16,3 +16,4 @@ router.get('/', async () => {
 })
 
 router.post('/job-posts', '#features/job-post/create-job-post/create-job-post.controller.handle');
+router.get('/job-types', '#features/job-types/list-job-types.controller.handle');

@@ -1,7 +1,8 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import { inject } from '@adonisjs/core';
-import { CreateJobPostCommand, createJobPostCommandValidator as validator } from '#features/job-post/create-job-post/create-job-post.command';
-import { CreateJobPostHandler } from './create-job-post.handler.js';
+import { CreateJobPostingCommand, createJobPostingCommandValidator as validator } 
+    from '#features/job-posting/create-job-posting/create-job-posting.command';
+import { CreateJobPostHandler } from './create-job-posting.handler.js';
 
 @inject()   
 export default class CreateJobPostController {
@@ -20,7 +21,7 @@ export default class CreateJobPostController {
         // where you don't have access to the request object,
         // it is a better idea to create command objects 
         // and validate them separately:
-        const command = new CreateJobPostCommand(uuid);
+        const command = new CreateJobPostingCommand(uuid);
         
         await validator.validate(command);
 

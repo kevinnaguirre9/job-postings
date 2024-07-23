@@ -1,12 +1,12 @@
 import vine from '@vinejs/vine';
 
-export class CreateJobPostCommand {
+export class CreateJobPostingCommand {
     constructor(
         public readonly uuid: string,
     ) {}
 }
 
-export const createJobPostCommandValidator = vine.compile(
+export const createJobPostingCommandValidator = vine.compile(
     vine.object({ 
         uuid: vine.string().uuid(),
     })
