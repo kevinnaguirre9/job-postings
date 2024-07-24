@@ -1,6 +1,6 @@
 
 export enum WorkType {
-    REMOTE = 'REMOTE',
-    ONSITE = 'ONSITE',
-    HYBRID = 'HYBRID',
+    REMOTE = 'remote',
+    ONSITE = 'onsite',
+    HYBRID = 'hybrid',
 }
