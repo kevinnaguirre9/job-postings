@@ -1,25 +1,55 @@
+export class SalaryAmount {
+  
+    private amount: number;
+
+    constructor(amount: number) {
+        if (amount < 0) {
+            throw new Error("Salary amount cannot be less than cero");
+        }
+        this.amount = amount;
+    }
+
+    getAmount = () => this.amount;
+}
 
 export class SalaryRange {
 
-    private minSalary: number; 
-    private maxSalary: number; 
+    private minSalary: SalaryAmount;
+    private maxSalary: SalaryAmount;
     private currency: string;
   
-    constructor({ minSalary, maxSalary, currency }: { minSalary: number, maxSalary: number, currency: string }) {
+    constructor(
+        minSalary: SalaryAmount, 
+        maxSalary: SalaryAmount, 
+        currency: string
+    ) {
+        if (minSalary.getAmount() > maxSalary.getAmount()) {
+            throw new Error("Min salary cannot be greater than max salary");
+        }
         this.minSalary = minSalary;
         this.maxSalary = maxSalary;
-        this.currency = currency
+        this.currency = currency;
     }
 
-    getMinSalary() {
-        return this.minSalary;
+    static fromPrimitives(primitives: { min_salary: number, max_salary: number, currency: string }) {
+        return new SalaryRange(
+            new SalaryAmount(primitives.min_salary),
+            new SalaryAmount(primitives.max_salary),
+            primitives.currency
+        );
     }
 
-    getMaxSalary() {
-        return this.maxSalary;
+    toPrimitives() {
+        return {
+            minSalary: this.minSalary.getAmount(),
+            maxSalary: this.maxSalary.getAmount(),
+            currency: this.currency
+        };
     }
 
-    getCurrency() {
-        return this.currency;
-    }
+    getMinSalary = () => this.minSalary;
+
+    getMaxSalary = () => this.maxSalary;
+
+    getCurrency = () => this.currency;
 }

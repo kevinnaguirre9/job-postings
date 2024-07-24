@@ -1,11 +1,15 @@
 import { DateTime } from 'luxon'
 import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { JobPostingStatus } from './job-posting-status.js';
-import { SalaryRange } from './salary-range.js';
+import { SalaryAmount, SalaryRange } from './salary-range.js';
 import { SeniorityLevel } from './seniority-level.js';
-import { Location } from './location.js';
+import type { Location } from './location.js';
+import { WorkType } from './work-type.js';
+import { JobPostingCreated } from './events/job-posting-created.js';
 
 export class JobPosting extends BaseModel {
+
+    events: Array<object> = [];
 
     @column({ isPrimary: true })
     declare id: number;
@@ -17,10 +21,10 @@ export class JobPosting extends BaseModel {
     declare title: string;
 
     @column()
-    declare description: string | null;
+    declare description: string;
 
     @column()
-    declare companyId: number;
+    declare companyId: string;
 
     @column()
     declare location: Location;
@@ -31,22 +35,26 @@ export class JobPosting extends BaseModel {
     @column()
     declare jobTypeId: number;
 
-    @column()
-    declare workTypeId: number;
+    @column({
+        consume: (value: string) => WorkType[value as keyof typeof WorkType],
+    })
+    declare workType: WorkType;
 
     @column({
         serializeAs: null,
-        consume: (value: string) => new SalaryRange(JSON.parse(value)),
-        prepare: (value: SalaryRange) => JSON.stringify(value)
+        consume: (value: string): SalaryRange => {
+            const parsedValue = JSON.parse(value);
+            return SalaryRange.fromPrimitives(parsedValue);
+        },
+        prepare: (value: SalaryRange) => value.toPrimitives()
     })
     declare salaryRange: SalaryRange;
 
     @column({
         serializeAs: null,
         consume: (value: string) => SeniorityLevel[value as keyof typeof SeniorityLevel],
-        prepare: (value: SeniorityLevel) => SeniorityLevel[value]
     })
-    declare seniority: SeniorityLevel;
+    declare seniorityLevel: SeniorityLevel;
 
     @column()
     declare jobFunctionId: number;
@@ -55,7 +63,7 @@ export class JobPosting extends BaseModel {
     declare industryId: number;
 
     @column.dateTime()
-    declare postedAt: DateTime;
+    declare postedAt: DateTime | null;
 
     @column.dateTime()
     declare archivedAt: DateTime | null;
@@ -65,4 +73,47 @@ export class JobPosting extends BaseModel {
 
     @column.dateTime({ autoCreate: true, autoUpdate: true })
     declare updatedAt: DateTime;
+
+    public static createNew(
+        uuid: string,
+        title: string,
+        description: string,
+        companyId: string,
+        location: Location,
+        jobTypeId: number,
+        workType: WorkType,
+        salaryRange: SalaryRange,
+        seniorityLevel: SeniorityLevel,
+        jobFunctionId: number,
+        industryId: number,
+    ): JobPosting {
+        const jobPosting = new JobPosting();
+        
+        jobPosting.fill({
+            uuid,
+            title,
+            description,
+            companyId,
+            location,
+            status: JobPostingStatus.DRAFT,
+            jobTypeId,
+            workType,
+            salaryRange,
+            seniorityLevel,
+            jobFunctionId,
+            industryId,
+        });
+
+        jobPosting.events.push(new JobPostingCreated());
+
+        return jobPosting;
+    }
+
+    getEvents() {
+        const events = this.events;
+        this.events = [];
+        return events;
+    }
+
+
 }
