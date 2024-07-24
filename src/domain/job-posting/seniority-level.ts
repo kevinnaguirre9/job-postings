@@ -1,10 +1,10 @@
 
 export enum SeniorityLevel {
-    INTERNSHIP = 'internship',
-    ENTRY = 'entry',
-    JUNIOR = 'junior',
-    MIDSENIOR = 'midsenior',
-    SENIOR = 'senior',
-    DIRECTOR = 'director',
-    EXECUTIVE = 'executive',
+    INTERNSHIP = 'INTERNSHIP',
+    ENTRY = 'ENTRY',
+    JUNIOR = 'JUNIOR',
+    MIDSENIOR = 'MIDSENIOR',
+    SENIOR = 'SENIOR',
+    DIRECTOR = 'DIRECTOR',
+    EXECUTIVE = 'EXECUTIVE',
 }
