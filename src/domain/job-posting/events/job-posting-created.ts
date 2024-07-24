@@ -1,2 +1,7 @@
 
-export class JobPostingCreated {}
+export class JobPostingCreated {
+
+    constructor(
+        public readonly jobPostingId: string,
+    ) {}
+}

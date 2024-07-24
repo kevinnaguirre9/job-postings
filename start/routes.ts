@@ -22,4 +22,5 @@ router.get('/industries', '#features/industries/list-industries.controller.handl
 router.group( () => {
   router.post('/', '#features/job-postings/create-job-posting/create-job-posting.controller.handle');
   router.patch('/:uuid/publish', '#features/job-postings/publish-job-posting/publish-job-posting.controller.handle');
+  router.patch('/:uuid/archive', '#features/job-postings/archive-job-posting/archive-job-posting.controller.handle');
 }).prefix('/job-postings');

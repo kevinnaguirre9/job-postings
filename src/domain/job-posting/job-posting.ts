@@ -7,6 +7,7 @@ import type { Location } from './location.js';
 import { WorkType } from './work-type.js';
 import { JobPostingCreated } from './events/job-posting-created.js';
 import { JobPostingPublished } from './events/job-posting-published.js';
+import { JobPostingArchived } from './events/job-posting-archived.js';
 
 export class JobPosting extends BaseModel {
 
@@ -104,7 +105,9 @@ export class JobPosting extends BaseModel {
             industryId,
         });
 
-        jobPosting.events.push(new JobPostingCreated());
+        jobPosting.events.push(
+            new JobPostingCreated(jobPosting.uuid)
+        );
 
         return jobPosting;
     }
@@ -117,7 +120,22 @@ export class JobPosting extends BaseModel {
         this.status = JobPostingStatus.PUBLISHED;
         this.publishedAt = DateTime.now();
 
-        this.events.push(new JobPostingPublished());
+        this.events.push(new JobPostingPublished(this.uuid));
+    }
+
+    archive(): void {
+        if (this.status === JobPostingStatus.ARCHIVED) {
+            throw new Error("Job posting is already archived");
+        }
+
+        if (this.status === JobPostingStatus.DRAFT) {
+            throw new Error("Job posting must be published before archiving");
+        }
+
+        this.status = JobPostingStatus.ARCHIVED;
+        this.archivedAt = DateTime.now();
+
+        this.events.push(new JobPostingArchived(this.uuid));
     }
 
     getEvents() {
