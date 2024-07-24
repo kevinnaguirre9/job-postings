@@ -109,7 +109,7 @@ export class JobPosting extends BaseModel {
         return jobPosting;
     }
 
-    publish() {
+    publish(): void {
         if (this.status === JobPostingStatus.PUBLISHED) {
             throw new Error("Job posting is already published");
         }
