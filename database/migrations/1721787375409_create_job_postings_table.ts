@@ -34,7 +34,7 @@ export default class extends BaseSchema {
       
       table.integer('industry_id').unsigned().references('industries.id');
 
-      table.timestamp('posted_at').nullable();
+      table.timestamp('published_at').nullable();
 
       table.timestamp('archived_at').nullable();
 

@@ -6,6 +6,7 @@ import { SeniorityLevel } from './seniority-level.js';
 import type { Location } from './location.js';
 import { WorkType } from './work-type.js';
 import { JobPostingCreated } from './events/job-posting-created.js';
+import { JobPostingPublished } from './events/job-posting-published.js';
 
 export class JobPosting extends BaseModel {
 
@@ -42,11 +43,10 @@ export class JobPosting extends BaseModel {
 
     @column({
         serializeAs: null,
-        consume: (value: string): SalaryRange => {
-            const parsedValue = JSON.parse(value);
-            return SalaryRange.fromPrimitives(parsedValue);
+        consume: (value: object): SalaryRange => {
+            return SalaryRange.fromPrimitives(value as any);
         },
-        prepare: (value: SalaryRange) => value.toPrimitives()
+        prepare: (value: SalaryRange) => value.toPrimitives(),
     })
     declare salaryRange: SalaryRange;
 
@@ -63,7 +63,7 @@ export class JobPosting extends BaseModel {
     declare industryId: number;
 
     @column.dateTime()
-    declare postedAt: DateTime | null;
+    declare publishedAt: DateTime | null;
 
     @column.dateTime()
     declare archivedAt: DateTime | null;
@@ -109,11 +109,20 @@ export class JobPosting extends BaseModel {
         return jobPosting;
     }
 
+    publish() {
+        if (this.status === JobPostingStatus.PUBLISHED) {
+            throw new Error("Job posting is already published");
+        }
+
+        this.status = JobPostingStatus.PUBLISHED;
+        this.publishedAt = DateTime.now();
+
+        this.events.push(new JobPostingPublished());
+    }
+
     getEvents() {
         const events = this.events;
         this.events = [];
         return events;
     }
-
-
 }
