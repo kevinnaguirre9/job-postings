@@ -1,6 +1,7 @@
 import app from '@adonisjs/core/services/app';
 import { HttpContext, ExceptionHandler } from '@adonisjs/core/http';
 import { errors } from '@vinejs/vine';
+import * as jobPostingExceptions from '#domain/job-posting/exceptions/exceptions';
 
 export default class HttpExceptionHandler extends ExceptionHandler {
   /**
@@ -9,18 +10,24 @@ export default class HttpExceptionHandler extends ExceptionHandler {
    */
   protected debug = !app.inProduction;
 
+  private badRequestErrors = [
+    errors.E_VALIDATION_ERROR,
+    jobPostingExceptions.JobPostingMustBePublishedForArchiving,
+    jobPostingExceptions.JobPostingAlreadyArchived,
+    jobPostingExceptions.JobPostingAlreadyPublished,
+  ]
+
   /**
    * The method is used for handling errors and returning
    * response to the client
    */
-  async handle(error: unknown, ctx: HttpContext) {
+  async handle(error: Error, ctx: HttpContext) {
+    if (this.badRequestErrors.some( errorType => error instanceof errorType )) {
+      ctx.response.status(422).send({message: error.message});
+      return;
+    }
 
-    if (error instanceof errors.E_VALIDATION_ERROR) {
-        ctx.response.status(422).send(error.messages);
-        return;
-      }
-  
-      return super.handle(error, ctx);
+    return super.handle(error, ctx);
   }
 
   /**

@@ -10,13 +10,9 @@ export class PublishJobPostingHandler {
     
     async handle(command: PublishJobPostingCommand): Promise<void> {
 
-        console.log(command);
-
         await db.transaction(async (trx) => {
             
             const jobPosting = await JobPosting.findByOrFail('uuid', command.jobPostingId);
-
-            console.log(jobPosting);
     
             jobPosting.publish();
 

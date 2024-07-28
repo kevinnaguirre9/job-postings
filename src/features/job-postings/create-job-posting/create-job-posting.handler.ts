@@ -11,19 +11,19 @@ export class CreateJobPostHandler {
 
         await db.transaction(async (trx) => {
             
-            const jobPosting = JobPosting.createNew(
-                command.uuid,
-                command.title,
-                command.description,
-                command.companyId,
-                command.location,
-                command.jobTypeId,
-                WorkType[command.workType as keyof typeof WorkType],
-                SalaryRange.fromPrimitives(command.salaryRange),
-                SeniorityLevel[command.seniorityLevel as keyof typeof SeniorityLevel],
-                command.jobFunctionId,
-                command.industryId,
-            );
+            const jobPosting = JobPosting.createNew({
+                uuid: command.uuid,
+                title: command.title,
+                description: command.description,
+                companyId: command.companyId,
+                location: command.location,
+                jobTypeId: command.jobTypeId,
+                workType: WorkType[command.workType as keyof typeof WorkType],
+                salaryRange: SalaryRange.fromPrimitives(command.salaryRange),
+                seniorityLevel: SeniorityLevel[command.seniorityLevel as keyof typeof SeniorityLevel],
+                jobFunctionId: command.jobFunctionId,
+                industryId: command.industryId,
+            });
 
             jobPosting.useTransaction(trx);
             

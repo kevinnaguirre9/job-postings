@@ -8,6 +8,7 @@ import { WorkType } from './work-type.js';
 import { JobPostingCreated } from './events/job-posting-created.js';
 import { JobPostingPublished } from './events/job-posting-published.js';
 import { JobPostingArchived } from './events/job-posting-archived.js';
+import { JobPostingAlreadyArchived, JobPostingAlreadyPublished, JobPostingMustBePublishedForArchiving } from './exceptions/exceptions.js';
 
 export class JobPosting extends BaseModel {
 
@@ -75,34 +76,25 @@ export class JobPosting extends BaseModel {
     @column.dateTime({ autoCreate: true, autoUpdate: true })
     declare updatedAt: DateTime;
 
-    public static createNew(
-        uuid: string,
-        title: string,
-        description: string,
-        companyId: string,
-        location: Location,
-        jobTypeId: number,
-        workType: WorkType,
-        salaryRange: SalaryRange,
-        seniorityLevel: SeniorityLevel,
-        jobFunctionId: number,
-        industryId: number,
+    public static createNew(params: {
+            uuid: string,
+            title: string,
+            description: string,
+            companyId: string,
+            location: Location,
+            jobTypeId: number,
+            workType: WorkType,
+            salaryRange: SalaryRange,
+            seniorityLevel: SeniorityLevel,
+            jobFunctionId: number,
+            industryId: number,
+        }
     ): JobPosting {
         const jobPosting = new JobPosting();
         
         jobPosting.fill({
-            uuid,
-            title,
-            description,
-            companyId,
-            location,
+            ...params,
             status: JobPostingStatus.DRAFT,
-            jobTypeId,
-            workType,
-            salaryRange,
-            seniorityLevel,
-            jobFunctionId,
-            industryId,
         });
 
         jobPosting.events.push(
@@ -114,7 +106,7 @@ export class JobPosting extends BaseModel {
 
     publish(): void {
         if (this.status === JobPostingStatus.PUBLISHED) {
-            throw new Error("Job posting is already published");
+            throw new JobPostingAlreadyPublished();
         }
 
         this.status = JobPostingStatus.PUBLISHED;
@@ -125,11 +117,11 @@ export class JobPosting extends BaseModel {
 
     archive(): void {
         if (this.status === JobPostingStatus.ARCHIVED) {
-            throw new Error("Job posting is already archived");
+            throw new JobPostingAlreadyArchived();
         }
 
         if (this.status === JobPostingStatus.DRAFT) {
-            throw new Error("Job posting must be published before archiving");
+            throw new JobPostingMustBePublishedForArchiving();
         }
 
         this.status = JobPostingStatus.ARCHIVED;
@@ -140,7 +132,9 @@ export class JobPosting extends BaseModel {
 
     getEvents() {
         const events = this.events;
+        
         this.events = [];
+        
         return events;
     }
 }
