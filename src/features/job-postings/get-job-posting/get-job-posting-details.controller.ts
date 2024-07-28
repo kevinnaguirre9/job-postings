@@ -12,7 +12,7 @@ export default class GetJobPostingDetailsController {
         
         const query = new GetJobPostingDetailsQuery(request.param('uuid'));
 
-        validator.validate(query);
+        await validator.validate(query);
 
         const jobPosting = await this.handler.handle(query);
 

@@ -1,7 +1,7 @@
 import { DateTime } from 'luxon'
 import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { JobPostingStatus } from './job-posting-status.js';
-import { SalaryAmount, SalaryRange } from './salary-range.js';
+import { SalaryRange } from './salary-range.js';
 import { SeniorityLevel } from './seniority-level.js';
 import type { Location } from './location.js';
 import { WorkType } from './work-type.js';

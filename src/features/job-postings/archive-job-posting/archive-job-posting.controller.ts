@@ -11,7 +11,7 @@ export default class ArchiveJobPostingController {
     async handle({ request, response }: HttpContext): Promise<void> {
         const command = new ArchiveJobPostingCommand(request.param('uuid'));
 
-        validator.validate(command);
+        await validator.validate(command);
 
         await this.handler.handle(command);
 

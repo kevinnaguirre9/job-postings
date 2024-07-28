@@ -4,7 +4,7 @@ FROM $NODE_IMAGE AS base
 RUN apk --no-cache add dumb-init
 RUN mkdir -p /app && chown node:node /app
 WORKDIR /app
-USER node
+# USER node
 RUN mkdir tmp
 
 FROM base AS build
