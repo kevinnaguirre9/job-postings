@@ -130,6 +130,10 @@ export class JobPosting extends BaseModel {
         this.events.push(new JobPostingArchived(this.uuid));
     }
 
+    isArchived(): boolean {
+        return this.status === JobPostingStatus.ARCHIVED;
+    }
+
     getEvents() {
         const events = this.events;
         

@@ -31,6 +31,11 @@ router.group( () => {
     '/', 
     '#features/job-postings/create-job-posting/create-job-posting.controller.handle'
   );
+
+  router.get(
+    '/', 
+    '#features/job-postings/list-job-postings/list-job-postings.controller.handle'
+  ).as('job-postings.list');
   
   router.get(
     '/:uuid', 
