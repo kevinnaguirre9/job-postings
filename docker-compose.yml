@@ -65,6 +65,16 @@ services:
     networks:
       - job-postings-network
     
+  mailpit:
+    container_name: job-postings-mailpit
+    image: axllent/mailpit
+    restart: unless-stopped
+    ports:
+      - "${MAIL_FORWARD_PORT:-1025}:1025"
+      - "${MAIL_WEB_UI_FORWARD_PORT:-8025}:8025"
+    networks:
+      - job-postings-network
+
 networks:
   job-postings-network:
     driver: bridge

@@ -7,6 +7,8 @@
 |
 */
 
+//TODO: move routes to the features folder.
+
 import router from '@adonisjs/core/services/router'
 
 router.get('/healtcheck', async () => {
@@ -51,5 +53,10 @@ router.group( () => {
     '/:uuid/archive', 
     '#features/job-postings/archive-job-posting/archive-job-posting.controller.handle'
   ).as('job-postings.archive');
+
+  router.post(
+    '/:uuid/notify-job-seekers', 
+    '#features/job-alerts/notify-job-seekers-new-open-role/notify-job-seekers.controller.handle'
+  ).as('job-postings.apply');
 
 }).prefix('/job-postings');
