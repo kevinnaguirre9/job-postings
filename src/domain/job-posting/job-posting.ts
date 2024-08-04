@@ -1,5 +1,6 @@
-import { DateTime } from 'luxon'
-import { BaseModel, column } from '@adonisjs/lucid/orm'
+import { DateTime } from 'luxon';
+import { BaseModel, column, hasMany } from '@adonisjs/lucid/orm';
+import type { HasMany } from '@adonisjs/lucid/types/relations'
 import { JobPostingStatus } from './job-posting-status.js';
 import { SalaryRange } from './salary-range.js';
 import { SeniorityLevel } from './seniority-level.js';
@@ -9,6 +10,7 @@ import { JobPostingCreated } from './events/job-posting-created.js';
 import { JobPostingPublished } from './events/job-posting-published.js';
 import { JobPostingArchived } from './events/job-posting-archived.js';
 import { JobPostingAlreadyArchived, JobPostingAlreadyPublished, JobPostingMustBePublishedForArchiving } from './exceptions/exceptions.js';
+import { JobPostingDocument } from './job-posting-document.js';
 
 export class JobPosting extends BaseModel {
 
@@ -141,4 +143,7 @@ export class JobPosting extends BaseModel {
         
         return events;
     }
+
+    @hasMany(() => JobPostingDocument)
+    declare documents: HasMany<typeof JobPostingDocument>;
 }

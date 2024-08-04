@@ -57,6 +57,11 @@ router.group( () => {
   router.post(
     '/:uuid/notify-job-seekers', 
     '#features/job-alerts/notify-job-seekers-new-open-role/notify-job-seekers.controller.handle'
-  ).as('job-postings.apply');
+  ).as('job-postings.notify-job-seekers');
+
+  router.post(
+    '/:uuid/attach-document', 
+    '#features/job-postings/attach-document/attach-job-posting-document.controller.handle'
+  ).as('job-postings.attach-document');
 
 }).prefix('/job-postings');
