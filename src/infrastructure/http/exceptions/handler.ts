@@ -23,8 +23,6 @@ export default class HttpExceptionHandler extends ExceptionHandler {
 
     const errorMapper = this.erroMappersRegistry.getMapper(error);
 
-    console.log(errorMapper);
-
     if (errorMapper) {
       const problemDetails = errorMapper.mapError(error);
       

@@ -14,8 +14,6 @@ export class ResourceManager {
 
         const items = data instanceof SimplePaginator ? data.all() : data;
 
-        console.log(items);
-
         let response: { _links: Array<Operation>, _embedded: object, pagination?: object } = {
             _links: [
                 {

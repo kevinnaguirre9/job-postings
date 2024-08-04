@@ -3,20 +3,17 @@ import { NotifyJobSeekersCommand } from "#features/job-alerts/notify-job-seekers
 import mail from '@adonisjs/mail/services/main';
 
 export class NotifyJobSeekersHandler {
-
-    private jobSeekers: Array<string> = [
-        'philip.mclaren@example.com',
-        'john.doe@example.com',
-    ];
-  
+ 
     async handle(command: NotifyJobSeekersCommand) {
         
-        const jobPosting = await JobPosting.findByOrFail('uuid', command.josPostingId);
+        const jobPosting = await JobPosting.findByOrFail('uuid', command.jobPostingId);
+
+        console.log(command);
 
         await mail.send((message) => {
             message
-              .to(this.jobSeekers.join(','))
-              .from('noreply@jobs.com')
+              .to(command.jobSeekersEmails.join(','))
+              .bcc(command.bcc)
               .subject('New open role and more update')
               .htmlView('new_open_role_notification', { jobPosting });
           })

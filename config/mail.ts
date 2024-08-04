@@ -27,14 +27,19 @@ const mailConfig = defineConfig({
     smtp_oauth: transports.smtp({
       host: env.get('MAIL_HOST'),
       port: env.get('MAIL_PORT'),
+      secure: true,
       auth: {
         type: 'OAuth2',
-        user: env.get('MAIL_USERNAME') || "",
-        clientId: env.get('MAIL_CLIENT_ID') || "",
-        clientSecret: env.get('MAIL_CLIENT_SECRET') || "",
+        user: env.get('MAIL_USERNAME', ''),
+        serviceClient: env.get('MAIL_CLIENT_ID', ''),
+        privateKey: env.get('MAIL_PRIVATE_KEY', ''),
       },
     }),
-		     
+  },
+
+  from: {
+    address: env.get('MAIL_FROM_ADDRESS', 'noreply@jobs.com'),
+    name: env.get('MAIL_FROM_NAME', 'Jobs'),
   },
 })
 
