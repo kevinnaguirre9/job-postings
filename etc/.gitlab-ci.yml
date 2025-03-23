@@ -70,6 +70,10 @@ build-develop:
     - echo "$DOCKER_ACCESS_TOKEN" | docker login -u "$DOCKER_USERNAME" --password-stdin
     - apk add bash
     - ./etc/ci-cd/build.sh .
+  artifacts:
+    paths:
+      - .env
+    expire_in: "1 days"
   rules:
     - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main" && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME =~ $FEATURE_BRANCH
 
