@@ -6,7 +6,7 @@ echo "Starting tests..."
 echo "setting up configurations"
 cp .env.example .env
 
-docker compose up -d --no-build
+docker compose up -d
 
 sleep 10
 
