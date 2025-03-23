@@ -9,5 +9,5 @@ echo "setting up configurations"
 cp ./etc/secrets/.env .env
 
 echo "building ${CONTAINER_IMAGE}"
-docker build . -t "$CONTAINER_IMAGE"
+docker build -t "$CONTAINER_IMAGE" .
 docker push "$CONTAINER_IMAGE"
