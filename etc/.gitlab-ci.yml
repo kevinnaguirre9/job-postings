@@ -63,7 +63,7 @@ stages:
 build-develop:
   stage: build
   variables:
-    CONTAINER_IMAGE: "recruitment-hiring/job-postings:latest"
+    CONTAINER_IMAGE: "kevinnaguirre9/job-postings:latest"
   before_script:
     - BUILD_ENV=develop
   script:
@@ -83,7 +83,7 @@ kubernetes-develop:
   dependencies:
     - build-develop
   variables:
-    CONTAINER_IMAGE: "recruitment-hiring/job-postings:latest"
+    CONTAINER_IMAGE: "kevinnaguirre9/job-postings:latest"
   before_script:
     - BUILD_ENV=develop
   script:
