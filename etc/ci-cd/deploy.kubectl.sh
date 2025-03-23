@@ -48,5 +48,5 @@ if [[ -z $SKIP_APPLY ]]; then
       -f "./etc/kubernetes/migration-job.yml" \
       -f "./etc/kubernetes/seeder-job.yml" \
       -f "./etc/kubernetes/deployment.yml" \
-      -f "./etc/kubernetes/service.yml" \
+      -f "./etc/kubernetes/service.yml"
 fi
