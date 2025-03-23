@@ -34,6 +34,7 @@ variables:
 stages:
   - test
   - build
+  - deploy
 
 
 test:
