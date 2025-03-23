@@ -1,64 +1,24 @@
-
-# Use docker image to run all jobs  by default intead of Ruby
-# It makes the Docker client available.
-image:
-  name: docker:28.0.2
-
-# We actually need the Docker daemon, since Docker image does not have it available inside.
-# Docker daemon is the process that let's the client actually executes docker commands,
-# connect to the docker registry, pull and push images, etc.
-# In essence, this is another separate Docker container with Docker daemon inside.
-# The client (jobs) will be able to connect to the daemon.
-# Summing up, the 'image: docker:latest' and 'services: - docker-dind' instructions will give us the complete set 
-# of docker client and server in the same job execution environment.
-# So those two containers (the actual job container and the service) will be linked to each other 
-# and they'll be able to communicate with each other.
-services:
-  - name: docker:28.0.2-dind
-    alias: thedockerhost
-    command:
-      - "--tls=false"  # Disable TLS to match your non-TLS connection
-
+default:
+  image: docker:24.0.5
+  services:
+    - docker:24.0.5-dind
+  before_script:
+    - docker info
 
 variables:
+  # When using dind service, you must instruct docker to talk with the
+  # daemon started inside of the service. The daemon is available with
+  # a network connection instead of the default /var/run/docker.sock socket.
   #
-  DOCKER_DRIVER: overlay
-  DOCKER_HOST: "tcp://thedockerhost:2375"
-  
-  #BRANCH PATTERNS
-  FEATURE_BRANCH: /^feature\/.*/
-  RELEASE_BRANCH: /^release\/\d+\.\d+\.\d+$/
-  HOTFIX_BRANCH: /^hotfix\/.*/
-
-
-stages:
-  - test
-  - build
-
-
-test:
-  stage: test
-  variables:
-    #DOCKER_TLS_CERTDIR: "/certs" #this will tell docker to create the certificates in that location 
-                                 # that certificate will be shared between the service container and the job container.
-                                 #Doing so, they can authenticate with each other.
-    DOCKER_TLS_CERTDIR: "" # Disable TLS
-  before_script:
-    - echo "$DOCKER_ACCESS_TOKEN" | docker login -u "$DOCKER_USERNAME" --password-stdin
-    - apk add bash
-  script:
-    - ./etc/ci-cd/test.sh .
-  after_script:
-    - ./etc/ci-cd/after-test.sh .
-  artifacts:
-    paths:
-      - coverage/cobertura.xml
-      - coverage/clover.xml
-      - coverage/lcov.info
-    reports:
-      coverage_report:
-        coverage_format: cobertura
-        path: coverage/cobertura.xml
-    expire_in: 1h
-  rules:
-    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main" && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME =~ $FEATURE_BRANCH
+  # The 'docker' hostname is the alias of the service container as described at
+  # https://docs.gitlab.com/ee/ci/docker/using_docker_images.html#accessing-the-services
+  #
+  # If you're using GitLab Runner 12.7 or earlier with the Kubernetes executor and Kubernetes 1.6 or earlier,
+  # the variable must be set to tcp://localhost:2375 because of how the
+  # Kubernetes executor connects services to the job container
+  # DOCKER_HOST: tcp://localhost:2375
+  #
+  DOCKER_HOST: tcp://docker:2375
+  #
+  # This instructs Docker not to start over TLS.
+  DOCKER_TLS_CERTDIR: ""
