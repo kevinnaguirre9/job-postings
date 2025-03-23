@@ -1,15 +1,46 @@
+
+# Use docker image to run all jobs  by default intead of Ruby
+# It makes the Docker client available.
+image:
+  name: docker:latest
+
+# We actually need the Docker daemon, since Docker image does not have it available inside.
+# Docker daemon is the process that let's the client actually executes docker commands,
+# connect to the docker registry, pull and push images, etc.
+# In essence, this is another separate Docker container with Docker daemon inside.
+# The client (jobs) will be able to connect to the daemon.
+# Summing up, the 'image: docker:latest' and 'services: - docker-dind' instructions will give us the complete set 
+# of docker client and server in the same job execution environment.
+# So those two containers (the actual job container and the service) will be linked to each other 
+# and they'll be able to communicate with each other.
+services:
+  - docker:dind
+
+
 variables:
-  #BRANCH
+  #
+  DOCKER_DRIVER: overlay
+  
+  #BRANCH PATTERNS
   FEATURE_BRANCH: /^feature\/.*/
   RELEASE_BRANCH: /^release\/\d+\.\d+\.\d+$/
   HOTFIX_BRANCH: /^hotfix\/.*/
 
 
+stages:
+  - test
+  - build
+
+
 test:
   stage: test
+  variables:
+    - DOCKER_TLS_CERTDIR: "/certs" #this will tell docker to create the certificates in that location 
+                                   # that certificate will be shared between the service container and the job container.
+                                   #Doing so, they can authenticate with each other.
   before_script:
+    - echo "$DOCKER_ACCESS_TOKEN" | docker login -u "$DOCKER_USERNAME" --password-stdin
     - apk add bash
-    - mkdir -p storage/tests
   script:
     - ./etc/ci-cd/test.sh .
   after_script:
