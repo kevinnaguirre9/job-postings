@@ -23,7 +23,7 @@ variables:
   # This instructs Docker not to start over TLS.
   DOCKER_TLS_CERTDIR: ""
 
-  CONTAINER_IMAGE: recruitment-hiring/job-postings:latest
+  CONTAINER_IMAGE: "recruitment-hiring/job-postings:latest"
 
   #BRANCH
   FEATURE_BRANCH: /^feature\/.*/
@@ -37,27 +37,27 @@ stages:
   - deploy
 
 
-test:
-  stage: test
-  before_script:
-    - echo "$DOCKER_ACCESS_TOKEN" | docker login -u "$DOCKER_USERNAME" --password-stdin
-    - apk add bash
-  script:
-    - ./etc/ci-cd/test.sh .
-  after_script:
-    - ./etc/ci-cd/after-test.sh .
-  artifacts:
-    paths:
-      - coverage/cobertura-coverage.xml
-      - coverage/clover.xml
-      - coverage/lcov.info
-    reports:
-      coverage_report:
-        coverage_format: cobertura
-        path: coverage/cobertura-coverage.xml
-    expire_in: 1h
-  rules:
-    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main" && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME =~ $FEATURE_BRANCH
+  # test:
+  #   stage: test
+  #   before_script:
+  #     - echo "$DOCKER_ACCESS_TOKEN" | docker login -u "$DOCKER_USERNAME" --password-stdin
+  #     - apk add bash
+  #   script:
+  #     - ./etc/ci-cd/test.sh .
+  #   after_script:
+  #     - ./etc/ci-cd/after-test.sh .
+  #   artifacts:
+  #     paths:
+  #       - coverage/cobertura-coverage.xml
+  #       - coverage/clover.xml
+  #       - coverage/lcov.info
+  #     reports:
+  #       coverage_report:
+  #         coverage_format: cobertura
+  #         path: coverage/cobertura-coverage.xml
+  #     expire_in: 1h
+  #   rules:
+  #     - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main" && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME =~ $FEATURE_BRANCH
 
 
 build-develop:

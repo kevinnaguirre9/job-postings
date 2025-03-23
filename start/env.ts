@@ -36,5 +36,6 @@ export default await Env.create(new URL('../', import.meta.url), {
   */
   MAIL_HOST: Env.schema.string(),
   MAIL_PORT: Env.schema.number(),
-  MAIL_MAILER: Env.schema.enum(['smtp', 'smtp_oauth'] as const),
+//  MAIL_MAILER: Env.schema.enum(['smtp', 'smtp_oauth'] as const),
+  MAIL_MAILER: Env.schema.enum(['smtp'] as const),
 })

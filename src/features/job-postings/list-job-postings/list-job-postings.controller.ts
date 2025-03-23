@@ -13,7 +13,7 @@ export default class ListJobPostingsController {
         private resourceManager: ResourceManager,
     ) {}
 
-  async handle({ request, response }: HttpContext): Promise<void> {
+  async handle({ response }: HttpContext): Promise<void> {
     
     const jobPostings = await this.handler.handle();
 

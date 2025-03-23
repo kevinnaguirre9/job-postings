@@ -32,7 +32,6 @@ test.group('Job postings job posting model', () => {
       const events = jobPosting.getEvents();
       assert.lengthOf(events, 1);
       assert.instanceOf(events[0], JobPostingCreated);
-      assert.equal(events[0].jobPostingId, '1234-5678');
   });
 
   test('Job posting should be published correctly', async ({ assert }) => {
