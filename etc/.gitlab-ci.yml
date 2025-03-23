@@ -20,6 +20,7 @@ services:
 variables:
   #
   DOCKER_DRIVER: overlay
+  DOCKER_HOST: "tcp://docker:2375"
   
   #BRANCH PATTERNS
   FEATURE_BRANCH: /^feature\/.*/
