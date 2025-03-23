@@ -2,7 +2,7 @@
 # Use docker image to run all jobs  by default intead of Ruby
 # It makes the Docker client available.
 image:
-  name: docker:latest
+  name: docker:28.0.2
 
 # We actually need the Docker daemon, since Docker image does not have it available inside.
 # Docker daemon is the process that let's the client actually executes docker commands,
@@ -14,7 +14,8 @@ image:
 # So those two containers (the actual job container and the service) will be linked to each other 
 # and they'll be able to communicate with each other.
 services:
-  - name: docker:dind
+  - name: docker:28.0.2-dind
+    alias: thedockerhost
     command:
       - "--tls=false"  # Disable TLS to match your non-TLS connection
 
@@ -22,7 +23,7 @@ services:
 variables:
   #
   DOCKER_DRIVER: overlay
-  DOCKER_HOST: "tcp://docker:2376"
+  DOCKER_HOST: "tcp://thedockerhost:2375"
   
   #BRANCH PATTERNS
   FEATURE_BRANCH: /^feature\/.*/
