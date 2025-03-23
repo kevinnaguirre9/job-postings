@@ -28,7 +28,33 @@ variables:
   HOTFIX_BRANCH: /^hotfix\/.*/
 
 
+stages:
+  - test
+  - build
+
 build:
   stage: build
   script:
     - echo "Hello world"
+
+test:
+  stage: test
+  before_script:
+    - echo "$DOCKER_ACCESS_TOKEN" | docker login -u "$DOCKER_USERNAME" --password-stdin
+    - apk add bash
+  script:
+    - ./etc/ci-cd/test.sh .
+  after_script:
+    - ./etc/ci-cd/after-test.sh .
+  artifacts:
+    paths:
+      - coverage/cobertura.xml
+      - coverage/clover.xml
+      - coverage/lcov.info
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage/cobertura.xml
+    expire_in: 1h
+  rules:
+    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main" && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME =~ $FEATURE_BRANCH
