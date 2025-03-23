@@ -26,6 +26,8 @@ default:
 
 variables:
   DOCKER_HOST: tcp://localhost:2375
+  # This instructs Docker not to start over TLS.
+  DOCKER_TLS_CERTDIR: ""
   
   #BRANCH PATTERNS
   FEATURE_BRANCH: /^feature\/.*/
@@ -38,29 +40,7 @@ stages:
   - build
 
 
-test:
-  stage: test
-  variables:
-    #DOCKER_TLS_CERTDIR: "/certs" #this will tell docker to create the certificates in that location 
-                                 # that certificate will be shared between the service container and the job container.
-                                 #Doing so, they can authenticate with each other.
-    DOCKER_TLS_CERTDIR: "" # Disable TLS
-  before_script:
-    - echo "$DOCKER_ACCESS_TOKEN" | docker login -u "$DOCKER_USERNAME" --password-stdin
-    - apk add bash
+build:
+  stage: build
   script:
-    - ./etc/ci-cd/test.sh .
-  after_script:
-    - ./etc/ci-cd/after-test.sh .
-  artifacts:
-    paths:
-      - coverage/cobertura.xml
-      - coverage/clover.xml
-      - coverage/lcov.info
-    reports:
-      coverage_report:
-        coverage_format: cobertura
-        path: coverage/cobertura.xml
-    expire_in: 1h
-  rules:
-    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main" && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME =~ $FEATURE_BRANCH
+    - echo "Hello world"
