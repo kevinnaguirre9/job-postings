@@ -8,6 +8,10 @@
 
     npm ci
 
+    node ace migration:run
+
+    node ace db:seed
+
     npm run dev
 
 ## Executing tests
