@@ -22,7 +22,10 @@ variables:
   #
   # This instructs Docker not to start over TLS.
   DOCKER_TLS_CERTDIR: ""
-    #BRANCH
+
+  CONTAINER_IMAGE: recruitment-hiring/job-postings:latest
+
+  #BRANCH
   FEATURE_BRANCH: /^feature\/.*/
   RELEASE_BRANCH: /^release\/\d+\.\d+\.\d+$/
   HOTFIX_BRANCH: /^hotfix\/.*/
@@ -32,10 +35,6 @@ stages:
   - test
   - build
 
-build:
-  stage: build
-  script:
-    - echo "Hello world"
 
 test:
   stage: test
@@ -56,5 +55,38 @@ test:
         coverage_format: cobertura
         path: coverage/cobertura-coverage.xml
     expire_in: 1h
+  rules:
+    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main" && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME =~ $FEATURE_BRANCH
+
+
+build-develop:
+  stage: build
+  variables:
+    CONTAINER_IMAGE: "${CONTAINER_IMAGE}"
+  before_script:
+    - echo "$DOCKER_ACCESS_TOKEN" | docker login -u "$DOCKER_USERNAME" --password-stdin
+    - BUILD_ENV=develop
+    - apk add bash
+  script:
+    - ./etc/ci-cd/build.sh .
+  rules:
+    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main" && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME =~ $FEATURE_BRANCH
+
+
+kubernetes-develop:
+  stage: deploy
+  image:
+    name: bitnami/kubectl:latest
+    entrypoint:
+      - ""
+  dependencies:
+    - build-develop
+  variables:
+    CONTAINER_IMAGE: "${CONTAINER_IMAGE}"
+  before_script:
+    - BUILD_ENV=develop
+  script:
+    - 'echo "${KUBE_CONFIG}" > /.kube/config'
+    - ./etc/ci-cd/deploy.kubectl.sh .
   rules:
     - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main" && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME =~ $FEATURE_BRANCH

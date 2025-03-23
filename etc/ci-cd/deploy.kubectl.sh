@@ -34,21 +34,19 @@ if [[ -z $SKIP_APPLY ]]; then
   }
 
   SECRET_NAME="${KUB_SERVICE_NAME}-secrets"
-  JOB_NAME="${KUB_SERVICE_NAME}-migrate"
+  JOB_MIGRATE="${KUB_SERVICE_NAME}-migrate"
+  JOB_SEED="${KUB_SERVICE_NAME}-seed"
   KUB_NAMESPACE="${KUB_NAMESPACE_PREFIX}-${BUILD_ENV}"
 
-  kubectl delete job ${JOB_NAME} --namespace ${KUB_NAMESPACE}
+  kubectl delete job ${JOB_MIGRATE} --namespace ${KUB_NAMESPACE}
+  kubectl delete job ${JOB_SEED} --namespace ${KUB_NAMESPACE}
   #kubectl delete namespace ${REBUILD_ENV_NAMESPACE}
+  
   kubectl apply -f "./etc/kubernetes/namespace.yml"
-
-  kubectl delete --namespace ${KUB_NAMESPACE} --ignore-not-found secret $SECRET_NAME
-  kubectl create secret generic $SECRET_NAME --namespace ${KUB_NAMESPACE} --from-env-file=.env
 
   kubectl apply \
       -f "./etc/kubernetes/migration-job.yml" \
-      -f "./etc/kubernetes/handle-messages.deployment.yml" \
-      -f "./etc/kubernetes/worker-job.deployment.yml" \
+      -f "./etc/kubernetes/seeder-job.yml" \
       -f "./etc/kubernetes/deployment.yml" \
       -f "./etc/kubernetes/service.yml" \
-      -f "./etc/kubernetes/ingress.yml"
 fi

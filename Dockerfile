@@ -11,6 +11,7 @@ FROM base AS build
 COPY --chown=node:node ./package*.json ./
 COPY --chown=node:node . .
 RUN npm ci && npm cache clean --force
+RUN node ace generate:key
 RUN npm run build && npm prune --production
 
 FROM base AS production
