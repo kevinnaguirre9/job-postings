@@ -22,3 +22,9 @@ variables:
   #
   # This instructs Docker not to start over TLS.
   DOCKER_TLS_CERTDIR: ""
+
+
+build:
+  stage: build
+  script:
+    - echo "Hello world"
