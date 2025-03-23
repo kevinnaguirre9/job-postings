@@ -35,9 +35,9 @@ stages:
 test:
   stage: test
   variables:
-    - DOCKER_TLS_CERTDIR: "/certs" #this will tell docker to create the certificates in that location 
-                                   # that certificate will be shared between the service container and the job container.
-                                   #Doing so, they can authenticate with each other.
+    DOCKER_TLS_CERTDIR: "/certs" #this will tell docker to create the certificates in that location 
+                                 # that certificate will be shared between the service container and the job container.
+                                 #Doing so, they can authenticate with each other.
   before_script:
     - echo "$DOCKER_ACCESS_TOKEN" | docker login -u "$DOCKER_USERNAME" --password-stdin
     - apk add bash
