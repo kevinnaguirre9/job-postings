@@ -23,7 +23,7 @@ variables:
   # This instructs Docker not to start over TLS.
   DOCKER_TLS_CERTDIR: ""
 
-  CONTAINER_IMAGE: "recruitment-hiring/job-postings:latest"
+  #CONTAINER_IMAGE: "recruitment-hiring/job-postings:latest"
 
   #BRANCH
   FEATURE_BRANCH: /^feature\/.*/
@@ -63,7 +63,7 @@ stages:
 build-develop:
   stage: build
   variables:
-    CONTAINER_IMAGE: "${CONTAINER_IMAGE}"
+    CONTAINER_IMAGE: "recruitment-hiring/job-postings:latest"
   before_script:
     - echo "$DOCKER_ACCESS_TOKEN" | docker login -u "$DOCKER_USERNAME" --password-stdin
     - BUILD_ENV=develop
@@ -83,7 +83,7 @@ kubernetes-develop:
   dependencies:
     - build-develop
   variables:
-    CONTAINER_IMAGE: "${CONTAINER_IMAGE}"
+    CONTAINER_IMAGE: "recruitment-hiring/job-postings:latest"
   before_script:
     - BUILD_ENV=develop
   script:
