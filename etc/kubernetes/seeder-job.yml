@@ -17,6 +17,7 @@ spec:
       containers:
         - name: "{KUB_SERVICE_NAME}"
           image: localhost:32000/image:latest
+          imagePullPolicy: Always
           command:
             - /bin/sh
             - -c
