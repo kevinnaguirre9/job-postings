@@ -14,13 +14,15 @@ image:
 # So those two containers (the actual job container and the service) will be linked to each other 
 # and they'll be able to communicate with each other.
 services:
-  - docker:dind
+  - name: docker:dind
+    command:
+      - "--tls=false"  # Disable TLS to match your non-TLS connection
 
 
 variables:
   #
   DOCKER_DRIVER: overlay
-  #DOCKER_HOST: "tcp://docker:2375"
+  DOCKER_HOST: "tcp://docker:2375"
   
   #BRANCH PATTERNS
   FEATURE_BRANCH: /^feature\/.*/
@@ -36,9 +38,10 @@ stages:
 test:
   stage: test
   variables:
-    DOCKER_TLS_CERTDIR: "" #this will tell docker to create the certificates in that location 
+    #DOCKER_TLS_CERTDIR: "/certs" #this will tell docker to create the certificates in that location 
                                  # that certificate will be shared between the service container and the job container.
                                  #Doing so, they can authenticate with each other.
+    DOCKER_TLS_CERTDIR: "" # Disable TLS
   before_script:
     - echo "$DOCKER_ACCESS_TOKEN" | docker login -u "$DOCKER_USERNAME" --password-stdin
     - apk add bash
