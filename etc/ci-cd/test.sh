@@ -8,6 +8,8 @@ cp .env.example .env
 
 docker compose up -d --no-build
 
+sleep 10
+
 docker compose exec backend npm ci
 
 docker compose exec backend node ace generate:key
