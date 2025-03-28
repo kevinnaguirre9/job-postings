@@ -1,5 +1,4 @@
 import { JobPosting } from "#domain/job-posting/job-posting";
-import { SimplePaginatorContract } from "@adonisjs/lucid/types/querybuilder";
 
 export class ListJobPostingsHandler {
 

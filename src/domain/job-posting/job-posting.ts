@@ -11,10 +11,11 @@ import { JobPostingPublished } from './events/job-posting-published.js';
 import { JobPostingArchived } from './events/job-posting-archived.js';
 import { JobPostingAlreadyArchived, JobPostingAlreadyPublished, JobPostingMustBePublishedForArchiving } from './exceptions/exceptions.js';
 import { JobPostingDocument } from './job-posting-document.js';
+import { DomainEvent } from './events/domain-event.js';
 
 export class JobPosting extends BaseModel {
 
-    events: Array<object> = [];
+    events: Array<DomainEvent> = [];
 
     @column({ isPrimary: true })
     declare id: number;
@@ -136,7 +137,7 @@ export class JobPosting extends BaseModel {
         return this.status === JobPostingStatus.ARCHIVED;
     }
 
-    getEvents() {
+    getEvents(): Array<DomainEvent> {
         const events = this.events;
         
         this.events = [];

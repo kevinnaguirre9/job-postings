@@ -1,4 +1,4 @@
-import { ErrorMapper, DefaultErrorMapper } from 'http-problem-details-mapper';
+import { ErrorMapper } from 'http-problem-details-mapper';
 import { ProblemDocument, ProblemDocumentExtension } from 'http-problem-details';
 import * as jobPostingExceptions from '#domain/job-posting/exceptions/exceptions';
 import { errors } from '@vinejs/vine'

@@ -24,17 +24,17 @@ const mailConfig = defineConfig({
       },
     }),
 
-    smtp_oauth: transports.smtp({
-      host: env.get('MAIL_HOST'),
-      port: env.get('MAIL_PORT'),
-      secure: true,
-      auth: {
-        type: 'OAuth2',
-        user: env.get('MAIL_USERNAME', ''),
-        serviceClient: env.get('MAIL_CLIENT_ID', ''),
-        privateKey: env.get('MAIL_PRIVATE_KEY', ''),
-      },
-    }),
+    // smtp_oauth: transports.smtp({
+    //   host: env.get('MAIL_HOST'),
+    //   port: env.get('MAIL_PORT'),
+    //   secure: true,
+    //   auth: {
+    //     type: 'OAuth2',
+    //     user: env.get('MAIL_USERNAME', ''),
+    //     serviceClient: env.get('MAIL_CLIENT_ID', ''),
+    //     privateKey: env.get('MAIL_PRIVATE_KEY', ''),
+    //   },
+    // }),
   },
 
   from: {

@@ -1,3 +1,5 @@
+// @ts-nocheck
+
 import { defineConfig } from '@adonisjs/core/app'
 
 export default defineConfig({
@@ -75,8 +77,11 @@ export default defineConfig({
     ],
     forceExit: false,
   },
-  metaFiles: [{
-    pattern: 'resources/views/**/*.edge',
-    reloadServer: false,
-  }]
+  metaFiles: [
+    ".env",
+    {
+      pattern: 'resources/views/**/*.edge',
+      reloadServer: false,
+    }
+  ]
 })

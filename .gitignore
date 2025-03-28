@@ -28,3 +28,6 @@ storage
 # Tests
 coverage
 .nyc_output
+
+# Secrets
+etc/secrets
