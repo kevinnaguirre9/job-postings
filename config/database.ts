@@ -1,4 +1,5 @@
 import env from '#start/env'
+import app from '@adonisjs/core/services/app'
 import { defineConfig } from '@adonisjs/lucid'
 
 const dbConfig = defineConfig({
@@ -12,9 +13,13 @@ const dbConfig = defineConfig({
         user: env.get('DB_USER'),
         password: env.get('DB_PASSWORD'),
         database: env.get('DB_DATABASE'),
-        ssl: {
-          ca: env.get('DB_CERTIFICATE')
-        }
+        ...(app.inProduction
+          ? {
+              ssl: {
+                ca: env.get('DB_CERTIFICATE'),
+              },
+            }
+          : {})
       },
       migrations: {
         naturalSort: true,

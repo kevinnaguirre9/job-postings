@@ -7,7 +7,7 @@ export default class extends BaseSchema {
   protected tableName = 'job_postings'
 
   async up() {
-    this.schema.createTable(this.tableName, (table) => {
+    this.schema.createTableIfNotExists(this.tableName, (table) => {
       table.increments('id');
 
       table.uuid('uuid').unique().notNullable();
