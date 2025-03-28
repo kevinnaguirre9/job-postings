@@ -5,7 +5,7 @@ export default class extends BaseSchema {
   protected tableName = 'job_posting_documents';
 
   async up() {
-    this.schema.createTable(this.tableName, (table) => {
+    this.schema.createTableIfNotExists(this.tableName, (table) => {
       table.increments('id');
 
       table.integer('job_posting_id').unsigned().references('job_postings.id');

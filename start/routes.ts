@@ -65,3 +65,12 @@ router.group( () => {
   ).as('job-postings.attach-document');
 
 }).prefix('/job-postings');
+
+router.group( () => {
+
+  router.post(
+    '/', 
+    '#features/candidate/create/create-candidate.controller.handle'
+  );
+
+}).prefix('/candidates');

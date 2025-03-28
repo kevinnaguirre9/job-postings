@@ -18,8 +18,12 @@
 
 Run all tests
 
-    npm test
+    npm run test
 
 Running a specific test
     
-    npm test -- -t "<test-description>"
+    npm run test -- -t "<test-description>"
+
+    npm run test -- --group "Create Candidate controller"
+
+    npm run test -- --tests "should return 201 http status code when creating candidate"
