@@ -1,4 +1,4 @@
-import { BaseModel, column, hasMany } from '@adonisjs/lucid/orm';
+import { BaseModel, column } from '@adonisjs/lucid/orm';
 import { CreateCandidateCommand, createCandidateCommandValidator as validator } from './create-candidate.command.js';
 
 export class Candidate extends BaseModel {
@@ -30,6 +30,7 @@ export class Candidate extends BaseModel {
 
         candidate.fill({
             ...command
+
         })
 
         return candidate;
