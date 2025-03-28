@@ -40,7 +40,7 @@ export default class CreateJobPostController {
             request.input('industry_id'),
         );
         
-        awcandidatesait validator.validate(command);
+        await validator.validate(command);
 
         await this.handler.handle(command);
 
